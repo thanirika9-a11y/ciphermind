@@ -1,0 +1,45 @@
+﻿id,category,short,text
+alive,Identity,Alive?,Is this person alive?
+male,Identity,Male?,Is this person male?
+female,Identity,Female?,Is this person female?
+married,Identity,Married?,Has this person ever been married?
+older60,Identity,Over 60?,"If alive, is this person over 60 years old?"
+younger40,Identity,Under 40?,Is this person alive and under 40 years old?
+indian,Origin,Indian?,Is this person Indian (or of Indian origin)?
+southIndian,Origin,South Indian?,Is this person from South India?
+tamil,Origin,Tamil connection?,Does this person have Tamil roots or major Tamil cinema ties?
+american,Origin,American?,Is this person American?
+european,Origin,European?,Is this person originally from Europe?
+asian,Origin,From Asia?,Is this person originally from Asia?
+british,Origin,British?,Is this person British?
+bornAfter1970,Era,Born after 1970?,Was this person born after 1970?
+bornAfter1950,Era,Born after 1950?,Was this person born after 1950?
+bornAfter1980,Era,Born after 1980?,Was this person born after 1980?
+bornBefore1900,Era,Born pre-1900?,Was this person born before 1900?
+livedPast70,Era,Age 70+?,Did or has this person lived to age 70 or older?
+entertainment,Career,Movies / Music?,Is this person famous for movies or music?
+actor,Career,Actor?,Is this person known as an actor?
+musician,Career,Musician?,Is this person a singer or music composer?
+athlete,Career,Sportsperson?,Is this person famous for sports?
+cricketer,Career,Cricketer?,Is this person a cricketer?
+footballer,Career,Footballer?,Is this person a footballer (soccer player)?
+scientist,Career,Scientist?,"Is this person a scientist, physicist, or mathematician?"
+tech,Career,Tech icon?,Is this person known for technology companies?
+business,Career,Business?,Is this person known as a business leader or entrepreneur?
+leader,Career,Leader / Politician?,Is this person a politician or political leader?
+author,Career,Author / Poet?,"Is this person known as a writer, poet, or author?"
+activist,Career,Activist?,Is this person known as an activist or humanitarian?
+hollywood,Achievements,Hollywood?,Have they worked in Hollywood films?
+bollywood,Achievements,Bollywood?,Have they worked in Bollywood (Hindi) films?
+kollywood,Achievements,Kollywood?,Have they worked in Kollywood (Tamil) films?
+space,Achievements,Space / Rockets?,Is this person associated with space or rockets?
+nobel,Achievements,Nobel Prize?,Has this person won a Nobel Prize?
+oscar,Achievements,Oscar Winner?,Has this person won an Oscar (Academy Award)?
+grammy,Achievements,Grammy Winner?,Has this person won a Grammy Award?
+bharatRatna,Achievements,Bharat Ratna?,Has this person received the Bharat Ratna?
+padma,Achievements,Padma Award?,Has this person received a Padma Award or Bharat Ratna?
+olympian,Achievements,Olympic Medal?,Has this person won an Olympic medal?
+worldCup,Achievements,World Cup?,Has this person won a World Cup?
+billionaire,Achievements,Billionaire?,Is this person a billionaire?
+presidentOrPM,Achievements,President / PM?,Did or does this person serve as a President or Prime Minister?
+hasBiopic,Achievements,Has a biopic?,Has a major biopic movie been made about this person?

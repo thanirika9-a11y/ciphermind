@@ -1,0 +1,401 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CipherMind — Guess the Real Personality in 10 Questions</title>
+  <meta name="description" content="A sleek Yes/No personality guessing game powered by a verified dataset of real-world global and Indian icons." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="homeLogoBtn" type="button" title="Back to Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.8 8.5L22 9.2L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.2L9.2 8.5L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">Cipher<span>Mind</span></span>
+      </button>
+
+      <div class="topbar-actions">
+        <div class="streak-chip" id="topStreakChip" hidden title="Current winning streak">
+          <span class="streak-dot"></span>
+          <span id="topStreakVal">0</span> streak
+        </div>
+
+        <button class="icon-btn text-btn" id="openDatasetBtn" type="button" title="Browse real dataset">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+          <span class="btn-label">Dataset</span>
+        </button>
+
+        <button class="icon-btn text-btn" id="openHelpBtn" type="button" title="How to play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span class="btn-label">Rules</span>
+        </button>
+
+        <button class="icon-btn" id="soundToggleBtn" type="button" title="Toggle sound" aria-label="Toggle sound">
+          <svg id="soundOnIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="soundOffIcon" hidden width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+
+        <button class="icon-btn" id="themeToggleBtn" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <svg id="sunIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="moonIcon" hidden width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section id="homeScreen" class="screen home-screen active" aria-label="Game setup">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            Real-World Persona Deduction
+          </div>
+          <h1 class="hero-title">
+            I picked a real icon.<br />
+            Guess who in <span class="gradient-text">10 questions.</span>
+          </h1>
+          <p class="hero-sub">
+            Ask anything — alive or passed away, male or female, Indian or global, cricket, cinema, science, or awards. I reply strictly <strong>YES</strong> or <strong>NO</strong> using a verified real-world dataset.
+          </p>
+
+          <div class="setup-card glass">
+            <div class="setup-row">
+              <span class="setup-label">Personality Pool</span>
+              <div class="pill-group" id="poolSelector" role="radiogroup" aria-label="Personality Pool">
+                <button type="button" class="pill active" data-pool="all">All Icons <span class="pill-count" id="poolCountAll">0</span></button>
+                <button type="button" class="pill" data-pool="indian">Indian &amp; Tamil <span class="pill-count" id="poolCountIndian">0</span></button>
+                <button type="button" class="pill" data-pool="global">Global Legends <span class="pill-count" id="poolCountGlobal">0</span></button>
+              </div>
+            </div>
+
+            <div class="setup-row">
+              <span class="setup-label">Question Limit</span>
+              <div class="pill-group" id="limitSelector" role="radiogroup" aria-label="Question Limit">
+                <button type="button" class="pill" data-limit="7">7 Expert</button>
+                <button type="button" class="pill active" data-limit="10">10 Classic</button>
+                <button type="button" class="pill" data-limit="15">15 Relaxed</button>
+              </div>
+            </div>
+
+            <div class="setup-cta-row">
+              <button type="button" class="btn btn-primary btn-lg" id="startGameBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Start Guessing
+              </button>
+              <label class="toggle-inline" title="Show how many personalities still match your Yes/No clues">
+                <input type="checkbox" id="hintModeToggle" checked />
+                <span class="switch"></span>
+                <span>Live match count</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="stats-strip" id="homeStats">
+            <div class="stat-item"><span class="stat-val" id="statPlayed">0</span><span class="stat-lbl">Played</span></div>
+            <div class="stat-item"><span class="stat-val" id="statWins">0</span><span class="stat-lbl">Solved</span></div>
+            <div class="stat-item"><span class="stat-val" id="statStreak">0</span><span class="stat-lbl">Streak</span></div>
+            <div class="stat-item"><span class="stat-val" id="statBest">—</span><span class="stat-lbl">Best Qs</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="showcase-card glass">
+            <div class="showcase-aura"></div>
+            <div class="showcase-badge">CLASSIFIED PROFILE</div>
+            <div class="silhouette-ring">
+              <div class="silhouette-core">?</div>
+            </div>
+            <div class="showcase-chips">
+              <div class="mini-qa"><span class="mini-q">Alive?</span><span class="mini-a yes">YES</span></div>
+              <div class="mini-qa"><span class="mini-q">Indian?</span><span class="mini-a yes">YES</span></div>
+              <div class="mini-qa"><span class="mini-q">Actor?</span><span class="mini-a no">NO</span></div>
+            </div>
+            <div class="showcase-foot">Python FastAPI · Verified Dataset</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAME SCREEN ==================== -->
+    <section id="gameScreen" class="screen game-screen" aria-label="Active guessing game">
+      <div class="game-layout">
+        <!-- Left Sidebar: Mystery Persona + Progress + Guess -->
+        <aside class="game-sidebar">
+          <div class="mystery-card glass" id="mysteryCard">
+            <div class="mystery-header">
+              <span class="mystery-tag" id="activePoolLabel">ALL ICONS</span>
+              <button type="button" class="text-link" id="newRoundQuickBtn" title="Restart with a new person">New Person</button>
+            </div>
+
+            <div class="mystery-avatar-wrap">
+              <div class="avatar-aura" id="avatarAura"></div>
+              <div class="mystery-avatar" id="mysteryAvatar">
+                <span class="mystery-qmark">?</span>
+              </div>
+              <div class="verdict-stamp" id="verdictStamp" hidden>YES</div>
+            </div>
+
+            <div class="verdict-readout" id="verdictReadout">
+              <span class="verdict-muted">Ask your first Yes / No question to begin</span>
+            </div>
+
+            <!-- Question Progress Pips -->
+            <div class="progress-block">
+              <div class="progress-meta">
+                <span class="progress-title">Questions</span>
+                <span class="progress-counter mono"><strong id="qUsedVal">0</strong> / <span id="qLimitVal">10</span></span>
+              </div>
+              <div class="pip-row" id="pipRow" aria-label="Question progress"></div>
+              <div class="remaining-line" id="remainingLine">10 questions remaining</div>
+            </div>
+
+            <!-- Live Matching Pool Meter -->
+            <div class="pool-meter" id="poolMeterBox">
+              <div class="progress-meta">
+                <span class="progress-title">Matching Candidates</span>
+                <span class="mono pool-count-text"><strong id="candLeftVal">0</strong> of <span id="candTotalVal">0</span></span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill" id="meterFill" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- Guess Input Box -->
+            <div class="guess-box">
+              <label for="guessInput" class="guess-label">
+                <span>Know who it is?</span>
+                <span class="kbd-hint">G</span>
+              </label>
+              <form id="guessForm" class="guess-form" autocomplete="off">
+                <div class="guess-input-wrap">
+                  <input
+                    id="guessInput"
+                    type="text"
+                    placeholder="Type a person's name..."
+                    aria-label="Guess the personality's name"
+                    autocomplete="off"
+                  />
+                  <div class="autocomplete-menu glass" id="guessAutocomplete" hidden></div>
+                </div>
+                <button type="submit" class="btn btn-guess" id="guessSubmitBtn">Guess</button>
+              </form>
+              <div class="guess-feedback" id="guessFeedback" hidden></div>
+              <div class="sidebar-foot-actions">
+                <button type="button" class="text-link danger-link" id="revealAnswerBtn">Give up &amp; reveal answer</button>
+                <span class="wrong-guesses-note" id="wrongGuessCount" hidden></span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Column: Ask Bar + Smart Chips + Log -->
+        <div class="game-main">
+          <div class="ask-card glass">
+            <div class="ask-card-head">
+              <h2 class="section-title">Ask a Yes / No Question</h2>
+              <span class="ask-tip">English &amp; Tanglish supported</span>
+            </div>
+
+            <form id="askForm" class="ask-form" autocomplete="off">
+              <div class="ask-input-wrap">
+                <svg class="ask-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input
+                  id="questionInput"
+                  type="text"
+                  placeholder="e.g. Is this person alive? · Born after 1980? · Cricketer? · uyiroda irukangala?"
+                  aria-label="Ask a yes or no question"
+                />
+              </div>
+              <button type="submit" class="btn btn-primary" id="askSubmitBtn">Ask</button>
+            </form>
+
+            <!-- Inline guidance for non-Yes/No questions -->
+            <div class="guidance-banner" id="guidanceBanner" hidden>
+              <div class="guidance-text" id="guidanceText"></div>
+              <div class="guidance-chips" id="guidanceChips"></div>
+            </div>
+
+            <!-- Category Tabs + Quick Question Chips -->
+            <div class="chips-section">
+              <div class="chip-tabs" id="chipTabs" role="tablist" aria-label="Question categories">
+                <button type="button" class="tab active" data-cat="Smart">Smart Picks</button>
+                <button type="button" class="tab" data-cat="Identity">Identity</button>
+                <button type="button" class="tab" data-cat="Origin">Origin</button>
+                <button type="button" class="tab" data-cat="Era">Era</button>
+                <button type="button" class="tab" data-cat="Career">Career</button>
+                <button type="button" class="tab" data-cat="Achievements">Awards</button>
+              </div>
+              <div class="chip-grid" id="quickChips"></div>
+            </div>
+          </div>
+
+          <!-- Q&A History Feed -->
+          <div class="log-card glass">
+            <div class="log-head">
+              <h2 class="section-title">Clue History</h2>
+              <span class="mono log-meta" id="logSummary">0 YES · 0 NO</span>
+            </div>
+            <div class="qa-list" id="qaList">
+              <div class="empty-log" id="emptyLog">
+                <div class="empty-icon" aria-hidden="true">💬</div>
+                <p><strong>No clues yet.</strong> Tap a Smart Pick above or type your own question — I'll answer strictly <strong>YES</strong> or <strong>NO</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== REVEAL SCREEN ==================== -->
+    <section id="revealScreen" class="screen reveal-screen" aria-label="Game result">
+      <div class="reveal-shell glass">
+        <div class="reveal-banner" id="revealBanner">
+          <span class="result-pill" id="resultPill">SOLVED</span>
+          <h2 class="reveal-headline" id="revealHeadline">Brilliant Deduction!</h2>
+          <p class="reveal-sub" id="revealSub"></p>
+        </div>
+
+        <div class="reveal-profile">
+          <div class="reveal-portrait-wrap">
+            <div class="reveal-portrait" id="revealPortrait">
+              <span id="revealInitials">?</span>
+              <img id="revealPhoto" alt="" hidden />
+            </div>
+            <span class="status-badge" id="revealAliveBadge">Alive</span>
+          </div>
+
+          <div class="reveal-info">
+            <div class="reveal-field" id="revealField">Category</div>
+            <h3 class="reveal-name" id="revealName">Personality Name</h3>
+            <div class="reveal-meta-row">
+              <span class="meta-chip mono" id="revealEra">Born 1981</span>
+              <span class="meta-chip" id="revealNat">Indian</span>
+              <span class="meta-chip" id="revealGender">Male</span>
+            </div>
+            <p class="reveal-summary" id="revealSummary"></p>
+            <div class="award-row" id="revealAwards"></div>
+
+            <div class="ref-links">
+              <a id="revealGoogleLink" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Search on Google
+              </a>
+              <a id="revealWikiLink" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Wikipedia Reference
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="playAgainBtn">Play Again</button>
+          <button type="button" class="btn btn-secondary btn-lg" id="shareScoreBtn">Share Score</button>
+          <button type="button" class="btn btn-ghost btn-lg" id="backHomeBtn">Change Mode</button>
+        </div>
+        <div class="share-toast" id="shareToast" hidden>Scorecard copied to clipboard!</div>
+
+        <div class="recap-section">
+          <h4 class="recap-title">Your Question Recap</h4>
+          <div class="recap-list" id="recapList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== DATASET EXPLORER MODAL ==================== -->
+  <div class="modal-backdrop" id="datasetModal" hidden role="dialog" aria-modal="true" aria-labelledby="datasetModalTitle">
+    <div class="modal-panel glass modal-xl">
+      <div class="modal-head">
+        <div>
+          <h3 id="datasetModalTitle">Verified Personality Dataset</h3>
+          <p class="modal-sub" id="datasetMetaNote"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <a href="./dataset.csv" download="ciphermind_dataset.csv" class="icon-btn text-btn" style="text-decoration:none;" title="Download dataset as CSV">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="btn-label">CSV</span>
+          </a>
+          <button type="button" class="icon-btn" id="closeDatasetBtn" aria-label="Close dataset modal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="dataset-controls">
+        <input id="datasetSearch" type="text" placeholder="Search name, field, country, award..." aria-label="Search dataset" />
+        <div class="pill-group" id="datasetFilter">
+          <button type="button" class="pill active" data-filter="all">All</button>
+          <button type="button" class="pill" data-filter="alive">Alive</button>
+          <button type="button" class="pill" data-filter="dead">Deceased</button>
+          <button type="button" class="pill" data-filter="indian">Indian</button>
+          <button type="button" class="pill" data-filter="female">Female</button>
+        </div>
+      </div>
+      <div class="dataset-grid" id="datasetGrid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== HOW TO PLAY MODAL ==================== -->
+  <div class="modal-backdrop" id="helpModal" hidden role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-panel glass modal-sm">
+      <div class="modal-head">
+        <h3 id="helpModalTitle">How to Play CipherMind</h3>
+        <button type="button" class="icon-btn" id="closeHelpBtn" aria-label="Close rules modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="rules-body">
+        <div class="rule-step">
+          <span class="rule-num">1</span>
+          <div><strong>Secret Persona Locked</strong><p>CipherMind secretly selects one real-world icon from the curated, fact-verified dataset.</p></div>
+        </div>
+        <div class="rule-step">
+          <span class="rule-num">2</span>
+          <div><strong>Ask up to 10 Yes/No Questions</strong><p>Click Smart Picks (ranked to split possibilities fast) or type your own question in English or Tanglish — e.g. <em>"Is this person alive?"</em>, <em>"Born after 1980?"</em>, <em>"Cricketer?"</em>, or <em>"uyiroda irukangala?"</em></p></div>
+        </div>
+        <div class="rule-step">
+          <span class="rule-num">3</span>
+          <div><strong>Strictly YES or NO</strong><p>Every valid question returns an instant binary answer. Either/or questions (like <em>"male or female?"</em>) never waste your turn — we'll prompt you to ask one side.</p></div>
+        </div>
+        <div class="rule-step">
+          <span class="rule-num">4</span>
+          <div><strong>Crack the Identity</strong><p>Type your guess anytime using the Guess box (with autocomplete &amp; typo forgiveness), then check Google &amp; Wikipedia links at the reveal!</p></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" id="gotItHelpBtn">Got it, let's play!</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <span>CipherMind · Powered by Python FastAPI · Dataset verified Dec 2026</span>
+    <span class="sep">·</span>
+    <span>Press <kbd>/</kbd> to ask, <kbd>G</kbd> to guess</span>
+  </footer>
+
+  <script src="./local_api.js"></script><script src="./app.js"></script>
+</body>
+</html>
+
+
